@@ -4,6 +4,9 @@ Online tool that assigns a lung allograft transbronchial biopsy to one of six hi
 
 Tool: https://drantoineroux.github.io/landscape-tbb/
 
+## Reference
+LANDSCAPE study, manuscript under review. The link to the published article will be added here.
+
 ## Method
 - Derivation cohort: 4,820 transbronchial biopsies, Hôpital Foch.
 - Clusters: hierarchical clustering on principal components of seven binary lesions.
