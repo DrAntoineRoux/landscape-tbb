@@ -4,6 +4,8 @@ Online tool that assigns a lung allograft transbronchial biopsy to one of six hi
 
 Tool: https://drantoineroux.github.io/landscape-tbb/
 
+Archive (all versions): [doi:10.5281/zenodo.25215700](https://doi.org/10.5281/zenodo.25215700)
+
 ## Reference
 LANDSCAPE study, manuscript under review. The link to the published article will be added here.
 
