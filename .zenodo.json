@@ -1,0 +1,6 @@
+{
+  "title": "LANDSCAPE: transbronchial biopsy cluster assignment tool",
+  "upload_type": "software",
+  "description": "Online tool that assigns a lung allograft transbronchial biopsy to one of six histological clusters from seven lesions, with the hazard ratios for graft loss and death attached to each cluster. Derived from 4,820 transbronchial biopsies, Hôpital Foch. Single-center, not externally validated: for informational and educational purposes only.",
+  "creators": [{"name": "Roux, Antoine"}]
+}
