@@ -4,8 +4,8 @@
 <meta name="claude:search" content="Interactive calculator that assigns a lung transplant transbronchial biopsy to one of six histological clusters from seven lesions. The user toggles each lesion as absent or present and sees the assigned cluster, its lesion profile and its hazard ratios for graft loss and death on forest plots. Clean white clinical tool with condensed headings and a vermilion accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3eeea);--mute:light-dark(#5c5c5c,#b3aaa4);--line:light-dark(#e4e4e4,#332924);--acc:light-dark(#e8401a,#ff6a45);--soft:light-dark(#fff1ec,#2a1610);--bar:light-dark(#d8d8d8,#4a3e38)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#5c5c5c;--line:#e4e4e4;--acc:#e8401a;--soft:#fff1ec;--bar:#d8d8d8}
+
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;line-height:1.05;margin:0}
@@ -35,14 +35,14 @@ button{font:inherit;font-size:14px;min-height:34px;padding:0 12px;border:1px sol
 .hr div{background:var(--soft);font-size:14px;border-radius:10px;padding:10px 14px}.hr b{font-size:20px;display:block}
 .fp{font-size:13px}
 h2{font-size:22px}
-.fr{display:grid;grid-template-columns:62px 116px 42px minmax(0,1fr);gap:8px;align-items:center;padding:6px 4px;border-radius:6px}
+.fr{display:grid;grid-template-columns:28px 104px 40px minmax(0,1fr);gap:8px;align-items:center;padding:6px 4px;border-radius:6px}
 .fr.on{background:var(--soft);font-weight:600}
 .ax{position:relative;height:22px}
 .ax .ci{position:absolute;top:10px;height:2px;background:var(--ink)}
 .ax .pt{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;background:var(--ink)}
 .on .ax .ci,.on .ax .pt{background:var(--acc)}
 .ax .one{position:absolute;top:0;bottom:0;border-left:1px dashed var(--mute)}
-.ticks{display:grid;grid-template-columns:62px 116px 42px minmax(0,1fr);gap:8px;color:var(--mute);font-size:12px}
+.ticks{display:grid;grid-template-columns:28px 104px 40px minmax(0,1fr);gap:8px;color:var(--mute);font-size:12px}
 .ticks div:last-child{position:relative;height:16px}.ticks span{position:absolute;transform:translateX(-50%)}
 .pr{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:13px;margin:7px 0}
 .track{height:14px;background:var(--line);border-radius:4px;overflow:hidden}.fill{height:100%;background:var(--acc)}
@@ -83,8 +83,8 @@ $("ins").innerHTML=L.map(([k,t,s,o])=>`<fieldset><legend>${t}${s?`<br><small sty
 let view=0;
 const f2=x=>x.toFixed(2);
 function forest(el,H,k){const mx=7,pc=x=>x/mx*100;
-el.innerHTML=`<div class="ticks"><div></div><div>HR (95% CI)</div><div>p</div><div>${[0,1,2,3,4,5,6,7].map(t=>`<span style="left:${pc(t)}%">${t}</span>`).join("")}</div></div>`+
-H.map((h,i)=>`<div class="fr ${i+1==k?"on":""}"><div>Cluster ${i+1}</div><div>${h?`${f2(h[0])} (${f2(h[1])}–${f2(h[2])})`:"Reference"}</div><div>${h?h[3]:""}</div><div class="ax"><div class="one" style="left:${pc(1)}%"></div>${h?`<div class="ci" style="left:${pc(h[1])}%;width:${pc(h[2]-h[1])}%"></div>`:""}<div class="pt" style="left:${pc(h?h[0]:1)}%"></div></div></div>`).join("");}
+el.innerHTML=`<div class="ticks"><div></div><div>HR (95% CI)</div><div>p</div><div>${[0,1,2,4,6].map(t=>`<span style="left:${pc(t)}%">${t}</span>`).join("")}</div></div>`+
+H.map((h,i)=>`<div class="fr ${i+1==k?"on":""}"><div>C${i+1}</div><div>${h?`${f2(h[0])} (${f2(h[1])}–${f2(h[2])})`:"Reference"}</div><div>${h?h[3]:""}</div><div class="ax"><div class="one" style="left:${pc(1)}%"></div>${h?`<div class="ci" style="left:${pc(h[1])}%;width:${pc(h[2]-h[1])}%"></div>`:""}<div class="pt" style="left:${pc(h?h[0]:1)}%"></div></div></div>`).join("");}
 function prof(k){view=k;
 $("tb").innerHTML=C.map((c,i)=>`<button type="button" data-k="${i+1}" title="${c}" class="${i+1==k?"on":""}">C${i+1}</button>`).join("");
 $("pf").innerHTML=L.map(([_,t],j)=>{const v=D.prof[k-1][j];return `<div class="pr"><div>${t}</div><div class="track"><div class="fill" style="width:${v}%"></div></div><div>${v.toFixed(0)}%</div></div>`}).join("");
